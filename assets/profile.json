@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-11-18T01:25:53.761979+00:00",
+  "updated_at": "2026-12-24T19:01:28.273748+00:00",
   "profile": {
     "name": "Jacob Repp",
     "login": "jrepp",
     "location": "Southern California",
     "company": "IBM",
-    "public_repos": 117,
+    "public_repos": 120,
     "followers": 46,
     "html_url": "https://github.com/jrepp"
   },
   "repos": [
     {
-      "name": "jelligothci",
-      "description": "Portable C shapes MVP and virtual pet foundation with SDL and ESP32-S3 hosts",
-      "language": "C",
-      "stargazers_count": 2,
-      "html_url": "https://github.com/jrepp/jelligothci"
+      "name": "overtruss",
+      "description": "Structural checks for Go and Rust codebases",
+      "language": "Go",
+      "stargazers_count": 1,
+      "html_url": "https://github.com/jrepp/overtruss"
     },
     {
       "name": "docuchango",
       "description": "Agent/Human CMS grounding and management",
       "language": "Python",
-      "stargazers_count": 5,
+      "stargazers_count": 6,
       "html_url": "https://github.com/jrepp/docuchango"
     },
     {
       "name": "merge-god",
-      "description": "Merge god dashboard, state management, MCP server",
+      "description": "The tiny merge deity for tired PR queues. Label a pull request to summon an AI agent that resolves conflicts, addresses review comments, fixes CI, and merges when ready.",
       "language": "TypeScript",
       "stargazers_count": 0,
       "html_url": "https://github.com/jrepp/merge-god"
@@ -40,7 +40,7 @@
     },
     {
       "name": "lm-based",
-      "description": "Local based LLMs",
+      "description": "Your Mac as a self-hosted model platform \u2014 chat, OCR, decision models, and speech through one OpenAI-compatible endpoint, hot-swapped on demand.",
       "language": "Python",
       "stargazers_count": 0,
       "html_url": "https://github.com/jrepp/lm-based"

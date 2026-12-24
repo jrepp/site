@@ -9,7 +9,15 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-SELECTED = ['jelligothci', 'docuchango', 'merge-god', 'ipv6-parse', 'lm-based', 'mac-rom-atlas']
+# Cover file and short, stable caption for each linked repository.
+SELECTED = {
+    'overtruss': ('overtruss.svg', 'Checks the structure of Go and Rust code.'),
+    'docuchango': ('docuchango.webp', 'Checks links and metadata in Markdown documents.'),
+    'merge-god': ('merge-god.webp', 'A dashboard for reviewing and merging pull requests across repositories.'),
+    'ipv6-parse': ('ipv6-parse.png', 'Parses IPv4 and IPv6 addresses in C without allocating memory.'),
+    'lm-based': ('lm-based.svg', 'Runs local models on a Mac through a single endpoint.'),
+    'mac-rom-atlas': ('mac-rom-atlas.svg', 'A map of early Macintosh ROMs and their 68k code.'),
+}
 
 def fetch(path):
     req = Request('https://api.github.com/' + path, headers={'User-Agent': 'jrepp.com-profile', 'Accept': 'application/vnd.github+json'})
@@ -36,7 +44,10 @@ def main():
     esc = lambda value: html.escape(str(value or ''), quote=True)
     cards = []
     for i, repo in enumerate(data['repos'], 1):
-        cards.append(f'''<a class="project" href="{esc(repo['html_url'])}"><span class="project-number">0{i}</span><div><h3>{esc(repo['name'])} <span aria-hidden="true">↗</span></h3><p>{esc(repo['description'])}</p><div class="project-meta"><span>{esc(repo['language'] or 'Code')}</span><span data-stars="{esc(repo['name'])}">☆ {repo['stargazers_count']}</span></div></div></a>''')
+        cover, caption = SELECTED[repo['name']]
+        cards.append(f'''<a class="project" href="{esc(repo['html_url'])}"><span class="box" data-id="{esc(repo['name'])}" aria-hidden="true">
+  <span class="cover"><span class="edition">JR / {i:02}</span><img src="/assets/{cover}" alt="" loading="lazy"><span class="title">{esc(repo['name'])}</span></span>
+</span><div><h3>{esc(repo['name'])} <span aria-hidden="true">↗</span></h3><p>{esc(caption)}</p><div class="project-meta"><span>{esc(repo['language'] or 'Code')}</span><span data-stars="{esc(repo['name'])}">☆ {repo['stargazers_count']}</span></div></div></a>''')
     page = (ROOT / 'scripts/profile.html').read_text()
     values = {'projects': '\n'.join(cards), 'updated': data['updated_at'][:10], **data['profile']}
     for key, value in values.items():

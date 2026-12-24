@@ -11,9 +11,15 @@ on `t1.jrepp.com`. Older Jekyll pages remain available at their existing URLs.
 - Preview: `python3 -m http.server 4173 --bind 127.0.0.1 --directory build/profile`.
 - Edit `scripts/profile.html` for content, and `assets/profile.css` / `assets/profile.js` for presentation and live data.
 
-GitHub counts, location, project descriptions, languages, and stars refresh on visit using the unauthenticated public API, with an eight-second timeout. The rendered snapshot remains usable without JavaScript, when offline, or when rate limited. No credentials are sent to visitors. Project selection is curated in `scripts/build_profile.py`.
+GitHub counts, location, languages, and stars refresh on visit using the unauthenticated public API, with an eight-second timeout. The rendered snapshot remains usable without JavaScript, when offline, or when rate limited. No credentials are sent to visitors. Project selection is curated in `scripts/build_profile.py`.
 
 LinkedIn is a manually reviewed public-profile summary, not a live API integration. Provenance and review date are in `assets/sources.json`. Review the public profile, update the template and review date, then rebuild. The portrait is a local copy of the public GitHub avatar.
+
+## Workbench
+
+The SELECTED mapping in scripts/build_profile.py pairs a public repository with its cover and hand-written caption. Keep the asset allowlist in scripts/publish.py in sync. Run the refresh command when changing repositories.
+
+The OverTruss tile comes from design/marks/overtruss-tile.svg. Docuchango and Merge God use WebP exports of docs-cms/imgs/docuchango.png and site/public/merge-god.png in their respective repositories. IPv6 Parse uses ipv6-parse.png. The two original SVG illustrations interpret the LM Based README routing diagram and the Mac ROM Atlas 68k research.
 
 ## Live performance art
 

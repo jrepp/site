@@ -14,8 +14,6 @@ h1,#scenes h2{font:clamp(38px,5.6vw,78px)/1.06 Afterimage,sans-serif;margin:24px
 p{max-width:68ch;color:var(--muted)}
 .lead{display:grid;grid-template-columns:54% 41%;align-items:center;gap:4%;padding:4vw 0 6vw}
 .lead .label{margin:0}
-.cta{display:inline-block;margin-top:14px;padding:13px 21px;border-radius:30px;background:var(--green);color:var(--paper);font-size:15px;font-weight:650;text-decoration:none}
-.cta:hover{background:var(--ink);color:var(--paper)}
 .sheet,.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 2%;margin:32px 0}
 figure{margin:0}
 .still{display:block;cursor:zoom-in}
@@ -46,7 +44,7 @@ body{background:white;color:black;print-color-adjust:exact}
 main{width:100%}
 header,.lead,footer,body:before,dialog{display:none}
 #scenes{break-before:page;padding:0!important}
-.sheet{grid-template-columns:repeat(4,1fr);gap:10px}
+.sheet{grid-template-columns:repeat(3,1fr);gap:10px}
 .proofs{grid-template-columns:repeat(3,1fr)}
 h1,#scenes h2{font-size:32px;margin:8px 0}
 p,.label,figcaption{color:black;font-size:11px;margin:4px 0}

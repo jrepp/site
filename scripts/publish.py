@@ -9,34 +9,30 @@ import tempfile
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ('avatar.jpg', 'favicon.svg', 'profile.css', 'profile.js', 'profile.json', 'sources.json')
+ASSETS = ('avatar.jpg', 'favicon.svg', 'profile.css', 'profile.js', 'profile.json', 'sources.json',
+          'overtruss.svg', 'docuchango.webp', 'merge-god.webp', 'ipv6-parse.png',
+          'lm-based.svg', 'mac-rom-atlas.svg')
 
 
 PERFORMANCE = (
-    'archipelago.webp',
-    'badlands.webp',
-    'clockwork.webp',
+    'bloom.png',
     'cream-soda.svg',
     'cream-soda.webp',
+    'deepkelp.png',
     'eclipse.svg',
     'eclipse.webp',
+    'emberwing.png',
     'folio.css',
-    'koi.webp',
-    'longhem.webp',
-    'mobile.webp',
-    'monsoon.webp',
-    'nighttrain.webp',
-    'quicksilver.webp',
+    'longhem.png',
+    'monsoon.png',
+    'relay.png',
     'sheet.js',
-    'silverwake.webp',
     'solar-flare.svg',
     'solar-flare.webp',
     'takes.js',
     'theme.css',
     'theme.js',
     'type.woff2',
-    'vermilion.webp',
-    'vinyl.webp',
     'index.html',
 )
 

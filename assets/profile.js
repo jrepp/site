@@ -20,7 +20,6 @@
       if (repo.private !== false || !Number.isInteger(repo.stargazers_count)) return;
       element.textContent = '☆ ' + repo.stargazers_count;
       const card = element.closest('.project');
-      if (repo.description) card.querySelector('p').textContent = repo.description;
       if (repo.language) card.querySelector('.project-meta > span').textContent = repo.language;
     }));
   } catch (_) {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><pattern id="pins" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#ffe4b8"/></pattern></defs>
+<rect width="200" height="200" fill="#18483f"/>
+<path d="M0 18H28L64 54V146L28 182H0M200 18H172L136 54V146L172 182H200M0 50H18L44 76V124L18 150H0M200 50H182L156 76V124L182 150H200" fill="none" stroke="#51a88b" stroke-width="4"/>
+<g transform="translate(100 100) rotate(-16)">
+<path fill="url(#pins)" d="M-74-48H74V48H-74Z" transform="rotate(90)"/>
+<rect x="-60" y="-60" width="120" height="120" rx="7" fill="#101a29" stroke="#92ca9a" stroke-width="3"/>
+<rect x="-47" y="-47" width="94" height="94" rx="47" fill="#ffbb77"/>
+<path fill="#142b35" d="M-25-25H25V24H-25Z"/><rect x="-20" y="-20" width="40" height="27" rx="5" fill="#bceacd"/>
+<path d="M1 15H18" stroke="#f6f1c9" stroke-width="3"/>
+<path d="M-12-13V-6M-5-13V-6M2-13V-6M9-13V-6M-12-2H12" stroke="#18483f" stroke-width="3"/>
+</g></svg>
