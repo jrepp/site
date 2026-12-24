@@ -33,6 +33,13 @@ PERFORMANCE = (
     'theme.css',
     'theme.js',
     'type.woff2',
+    'umbra.png',
+    'gorge.png',
+    'confluence.png',
+    'shoal.png',
+    'devour.png',
+    'iris.png',
+    'second.html',
     'index.html',
 )
 
