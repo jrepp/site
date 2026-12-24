@@ -12,6 +12,35 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ('avatar.jpg', 'favicon.svg', 'profile.css', 'profile.js', 'profile.json', 'sources.json')
 
 
+PERFORMANCE = (
+    'archipelago.webp',
+    'badlands.webp',
+    'clockwork.webp',
+    'cream-soda.svg',
+    'cream-soda.webp',
+    'eclipse.svg',
+    'eclipse.webp',
+    'folio.css',
+    'koi.webp',
+    'longhem.webp',
+    'mobile.webp',
+    'monsoon.webp',
+    'nighttrain.webp',
+    'quicksilver.webp',
+    'sheet.js',
+    'silverwake.webp',
+    'solar-flare.svg',
+    'solar-flare.webp',
+    'takes.js',
+    'theme.css',
+    'theme.js',
+    'type.woff2',
+    'vermilion.webp',
+    'vinyl.webp',
+    'index.html',
+)
+
+
 def replace_file(source: Path, target: Path) -> None:
     fd, name = tempfile.mkstemp(prefix='.profile-', dir=target.parent)
     try:
@@ -38,6 +67,9 @@ def main() -> None:
     if not dest.is_dir():
         parser.error(f'destination must already exist: {dest}')
     files = [src / 'index.html', *(src / 'assets' / name for name in ASSETS)]
+    files.extend(src / 'r3wired' / name for name in PERFORMANCE)
+    if (dest / 'r3wired').is_symlink():
+        parser.error('refusing symlinked performance directory')
     missing = [str(path) for path in files if not path.is_file()]
     if missing:
         parser.error('missing profile files: ' + ', '.join(missing))
@@ -52,6 +84,10 @@ def main() -> None:
         assets.mkdir(mode=0o755, exist_ok=True)
         for name in ASSETS:
             replace_file(src / 'assets' / name, assets / name)
+        performance = dest / 'r3wired'
+        performance.mkdir(mode=0o755, exist_ok=True)
+        for name in PERFORMANCE:
+            replace_file(src / 'r3wired' / name, performance / name)
         replace_file(src / 'index.html', dest / 'index.html')
         print(f'backup={backup}\ninstalled={dest}')
 

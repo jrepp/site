@@ -15,6 +15,12 @@ GitHub counts, location, project descriptions, languages, and stars refresh on v
 
 LinkedIn is a manually reviewed public-profile summary, not a live API integration. Provenance and review date are in `assets/sources.json`. Review the public profile, update the template and review date, then rebuild. The portrait is a local copy of the public GitHub avatar.
 
+## Live performance art
+
+The homepage and /r3wired/ share the three Loop takes. The site stores the last selection locally. Open /?theme=solar-flare, /?theme=eclipse or /?theme=cream-soda to select a take directly. Use R3Theme.set(slug) for the whole page and R3Theme.blend(from, to, fraction) for CSS custom properties on artwork. Listen for the r3themechange event on window.
+
+Refresh r3wired/ from the public performance export in the r3wired repository. Its source lives under gallery/brand-proposals/reference. Keep the performance allowlist in scripts/publish.py aligned with the public files.
+
 ## Production
 
 Build with `python3 scripts/build_profile.py`, then run `sudo python3 scripts/publish.py install --env prod` on the server. The publisher backs up the existing document root, installs profile assets first, and replaces the homepage last. It preserves archived URLs and nginx `.well-known` handling. The destination must already exist. This site uses the existing self-hosted domain, not GitHub Pages.

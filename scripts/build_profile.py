@@ -47,6 +47,7 @@ def main():
     output = ROOT / 'build/profile'
     output.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / 'index.html', output / 'index.html')
+    shutil.copytree(ROOT / 'r3wired', output / 'r3wired', dirs_exist_ok=True)
     shutil.copytree(ROOT / 'assets', output / 'assets', dirs_exist_ok=True)
     print(f'Built {output}')
 
